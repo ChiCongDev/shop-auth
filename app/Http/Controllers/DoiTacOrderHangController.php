@@ -148,6 +148,8 @@ class DoiTacOrderHangController extends Controller
             }
 
             $nhanVienId = (int) session('doi_tac_id');
+            // Đếm MỌI khách của NV, cả khách lẻ (SPEC-khach-le.md bên Sell): đúng 1 khách mới tự điền.
+            // Cùng luật với Sell — trang Tạo đơn hàng của cổng này lấy khách mặc định từ Sell qua API nội bộ.
             $khachHangs = KhachHang::select('id', 'ten', 'sdt', 'ma_khach_hang', 'email', 'nhom_khach_hang_id')
                 ->with([
                     'nhomKhachHang:id,ten,chinh_sach_gia_id',
